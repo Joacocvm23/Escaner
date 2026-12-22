@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Escáner a medida</title>
+<title>Scannu</title>
 <meta name="description" content="Convierte fotos de tus hojas en un PDF con aspecto escaneado y del tamaño máximo que elijas. Gratis, sin registro y sin subir tus fotos a ningún servidor.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffd23f"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#3b2f08">
-<meta name="apple-mobile-web-app-title" content="Escáner"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Scannu"><meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png">
 <style>
 /* Tipografías Familjen Grotesk y Caveat, licencia SIL OFL 1.1. */
@@ -36,7 +36,7 @@ header h1{flex:1}
 .ic{width:44px;padding:0}
 </style>
 <header>
-  <h1>Escáner a medida</h1>
+  <h1>Scannu</h1>
   <button id="undo" class="ic bare" aria-label="Deshacer" title="Deshacer" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
   <button id="clear" class="ic bare" aria-label="Quitar todas las hojas" title="Quitar todas las hojas" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
 </header>
@@ -480,7 +480,7 @@ function build(P,M,enc){
   const hex=s=>'<FEFF'+[...Array(s.length).keys()].map(i=>s.charCodeAt(i).toString(16).padStart(4,'0')).join('').toUpperCase()+'>';
   w('%PDF-1.4\n');w(new Uint8Array([37,226,227,207,211,10]));
   const n=P.length;obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${n}/Kids[${P.map((_,i)=>5+i*3+' 0 R').join(' ')}]>>`);
-  obj(3,`<</Title ${hex(name())}/Producer(Escaner a medida)>>`);obj(4,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>');
+  obj(3,`<</Title ${hex(name())}/Producer(Scannu)>>`);obj(4,'<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>');
   P.forEach((p,i)=>{const b=place(M[i]),e=enc[i],o=5+i*3,y=b.H-b.y-b.h;let s=`q ${f(b.w)} 0 0 ${f(b.h)} ${f(b.x)} ${f(y)} cm /I Do Q`;
     if(set.nums){const t=`${i+1} / ${n}`,W=t.length*4.6;s+=` q 1 g ${f(b.W/2-W/2-5)} 9 ${f(W+10)} 15 re f 0 g BT /F 9 Tf ${f(b.W/2-W/2)} 13 Td (${t}) Tj ET Q`}
     obj(o,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${f(b.W)} ${f(b.H)}]/Resources<</XObject<</I ${o+2} 0 R>>/Font<</F 4 0 R>>>>/Contents ${o+1} 0 R>>`);
